@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f1">
+    <meta name="description" content="Find crop ideas that match your soil and local growing conditions.">
+    <title>Fieldwise | Smart Crop Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/" aria-label="Fieldwise home">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M25.8 5.5C16.4 5.7 8.3 8.3 7 15c-.8 4 2.2 6.6 5.7 5.4 6.4-2.1 8.4-9.6 13.1-14.9Z" fill="currentColor"/><path d="M7 27c3.8-7.6 8.6-11.9 15.2-15.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <span>fieldwise<span class="brand-period">.</span></span>
+    </a>
+    <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#recommend" data-i18n="navGuide">Crop guide</a>
+        <a class="nav-link" href="#how-it-works" data-i18n="navHow">How it works</a>
+    </nav>
+    <div class="topbar-actions">
+        <label class="language-switch">
+            <span class="visually-hidden" data-i18n="languageLabel">Language</span>
+            <select id="language-select" aria-label="Language">
+                <option value="en">English</option>
+                <option value="kn">ಕನ್ನಡ</option>
+            </select>
+        </label>
+        <a class="topbar-cta" href="#recommend"><span data-i18n="topCta">Get recommendations</span> <span aria-hidden="true">↗</span></a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="heroEyebrow">A smarter start to every season</span></div>
+            <h1><span data-i18n="heroLineOne">Good soil.</span><br><span data-i18n="heroLineTwo">Great things grow.</span></h1>
+            <p class="hero-description" data-i18n="heroDescription">A little insight goes a long way. Match your field's conditions with crops that have the potential to thrive.</p>
+            <a class="hero-link" href="#recommend"><span data-i18n="heroLink">Find your crop</span> <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" role="img" aria-label="Illustration of a green field with a rising sun">
+            <div class="sun"></div>
+            <div class="cloud cloud-one"></div>
+            <div class="cloud cloud-two"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div class="field-lines"></div>
+            <div class="art-caption"><span class="caption-icon">✳</span><span><span data-i18n="artCaption">Rooted in your</span><br><strong data-i18n="artCaptionStrong">field conditions</strong></span></div>
+            <span class="art-label">GROW WITH CONFIDENCE</span>
+        </div>
+    </section>
+
+    <section class="recommend-section" id="recommend">
+        <div class="section-heading">
+            <div>
+                <div class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="sectionEyebrow">YOUR PERSONAL CROP GUIDE</span></div>
+                <h2><span data-i18n="sectionTitle">Let's find your</span> <span data-i18n="sectionTitleAccent">best fit.</span></h2>
+                <p data-i18n="sectionDescription">Share what you know about your soil and climate. We'll take it from there.</p>
+            </div>
+            <div class="step-badge"><span>01</span> <span data-i18n="stepBadge">FIELD DETAILS</span></div>
+        </div>
+
+        <div class="workspace">
+            <form class="input-card" id="crop-form">
+                <div class="card-title-row">
+                    <div class="card-icon" aria-hidden="true">⌁</div>
+                    <div><h3 data-i18n="formTitle">Your field snapshot</h3><p data-i18n="formDescription">Enter your latest soil and weather readings.</p></div>
+                </div>
+                <div class="form-divider"></div>
+                <fieldset>
+                    <legend><span class="legend-number">01</span> <span data-i18n="soilNutrients">Soil nutrients</span> <span class="legend-unit">mg/kg</span></legend>
+                    <div class="input-grid three-columns">
+                        <label class="field-label"><span data-i18n="nitrogen">Nitrogen (N)</span>
+                            <input name="nitrogen" type="number" min="0" max="200" step="any" value="90" required>
+                        </label>
+                        <label class="field-label"><span data-i18n="phosphorus">Phosphorus (P)</span>
+                            <input name="phosphorus" type="number" min="0" max="200" step="any" value="42" required>
+                        </label>
+                        <label class="field-label"><span data-i18n="potassium">Potassium (K)</span>
+                            <input name="potassium" type="number" min="0" max="200" step="any" value="43" required>
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset>
+                    <legend><span class="legend-number">02</span> <span data-i18n="weatherSoil">Weather &amp; soil</span> <span class="legend-unit" data-i18n="currentAverages">current averages</span></legend>
+                    <div class="input-grid two-columns">
+                        <label class="field-label"><span data-i18n="temperature">Temperature</span> <span class="unit-inline">°C</span>
+                            <input name="temperature" type="number" min="-10" max="60" step="any" value="25" required>
+                        </label>
+                        <label class="field-label"><span data-i18n="humidity">Humidity</span> <span class="unit-inline">%</span>
+                            <input name="humidity" type="number" min="0" max="100" step="any" value="72" required>
+                        </label>
+                        <label class="field-label"><span data-i18n="soilPh">Soil pH</span>
+                            <input name="ph" type="number" min="0" max="14" step="any" value="6.5" required>
+                        </label>
+                        <label class="field-label"><span data-i18n="rainfall">Seasonal rainfall estimate</span> <span class="unit-inline">mm</span>
+                            <input name="rainfall" type="number" min="0" max="500" step="any" value="110" required>
+                        </label>
+                    </div>
+                </fieldset>
+                <div class="form-footer">
+                    <p><span class="info-icon">i</span> <span data-i18n="formHint">Not sure? Use values from a recent soil test.</span></p>
+                    <button class="submit-button" type="submit"><span class="submit-label" data-i18n="submitButton">Find my crops</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+                </div>
+                <p class="form-error" id="form-error" role="alert" hidden></p>
+            </form>
+
+            <aside class="results-card" aria-live="polite" aria-busy="false" id="results-card">
+                <div class="results-topline">
+                    <span class="results-kicker"><span class="results-dot"></span> <span data-i18n="reportKicker">YOUR FIELD REPORT</span></span>
+                    <span class="report-date" id="report-date"></span>
+                </div>
+                <div id="results-content" class="results-content">
+                    <div class="empty-state">
+                        <div class="empty-art" aria-hidden="true">
+                            <span class="empty-sun"></span><span class="empty-hill"></span>
+                            <span class="sprout">⌁</span>
+                        </div>
+                        <h3><span data-i18n="emptyTitle">Your next season<br>starts with a good match.</span></h3>
+                        <p data-i18n="emptyDescription">Fill in your field snapshot and we'll suggest crops suited to your conditions.</p>
+                        <div class="empty-points"><span data-i18n="emptySoil">✳ Soil-aware</span><span data-i18n="emptyClimate">✳ Climate-matched</span></div>
+                    </div>
+                </div>
+                <div class="results-footnote"><span aria-hidden="true">✳</span> <span data-i18n="resultsFootnote">A helpful guide, grown from your data.</span></div>
+            </aside>
+        </div>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+        <div class="how-heading"><span class="eyebrow section-eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="howEyebrow">SIMPLE BY NATURE</span></span><h2><span data-i18n="howTitle">Three steps to a</span> <span data-i18n="howTitleAccent">stronger start.</span></h2></div>
+        <div class="how-grid">
+            <article class="how-card"><span class="how-number">01</span><div class="how-icon">⌖</div><h3 data-i18n="howOneTitle">Know your field</h3><p data-i18n="howOneText">Gather a few soil and weather readings from your farm.</p></article>
+            <article class="how-card"><span class="how-number">02</span><div class="how-icon">⌘</div><h3 data-i18n="howTwoTitle">Find your match</h3><p data-i18n="howTwoText">Our guide compares your conditions against crop ranges.</p></article>
+            <article class="how-card"><span class="how-number">03</span><div class="how-icon">↗</div><h3 data-i18n="howThreeTitle">Plan with confidence</h3><p data-i18n="howThreeText">Explore your top matches and use local advice to plan next.</p></article>
+        </div>
+    </section>
+</main>
+<footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">✳</span><span>fieldwise<span class="brand-period">.</span></span></a><p data-i18n="footerLine">Thoughtful growing starts right here.</p><span class="footer-note" data-i18n="footerNote">Made for the people who grow our food.</span></footer>
+</body>
+</html>
