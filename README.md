@@ -19,6 +19,10 @@ Open [http://localhost:8080](http://localhost:8080) in your browser. To use a di
 
 Stop the server with **Ctrl+C**.
 
+## Deploy to Vercel
+
+Deploy the repository with the project root set to this folder. Vercel serves the static site from `public` and runs `api\recommend.js` as the `/api/recommend` endpoint.
+
 ## How it works
 
 1. Enter soil nitrogen, phosphorus, and potassium (mg/kg), temperature (°C), humidity (%), soil pH, and rainfall (mm).

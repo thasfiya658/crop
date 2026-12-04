@@ -263,6 +263,10 @@ form.addEventListener("submit", async (event) => {
             headers: { "Content-Type": "application/x-www-form-urlencoded" },
             body: new URLSearchParams(new FormData(form))
         });
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+            throw new Error("Crop recommendations are unavailable. Please try again later.");
+        }
         const data = await response.json();
         if (!response.ok) {
             throw new Error(data.error || "We couldn't check these values. Please try again.");
